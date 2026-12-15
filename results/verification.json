@@ -1,0 +1,61 @@
+{
+  "verified_on": "2026-12-15",
+  "platform": "Windows / Python 3.12.4",
+  "tests": {
+    "command": "venv\\Scripts\\python -m unittest discover -s tests -v",
+    "count": 9,
+    "passed": 9,
+    "duration_seconds": 27.338
+  },
+  "dependency_check": "venv\\Scripts\\python -m pip check: No broken requirements found.",
+  "executed_scripts": [
+    "preprocessing.py",
+    "eda.py",
+    "train_model.py",
+    "predict.py"
+  ],
+  "model_training_environment": "Python 3.12.4, scikit-learn 1.6.1, pandas 2.2.3, numpy 2.0.2; supplied model also verified under isolated venv with requirements-lock.txt",
+  "browser_verified": [
+    "desktop homepage",
+    "prediction form",
+    "actual prediction output with history",
+    "analytics charts",
+    "model performance charts",
+    "390px mobile navigation and layout"
+  ],
+  "github": "Not uploaded: connector lacks new-repository creation; browser requires sign-in; gh not installed. README contains commands.",
+  "known_limits": [
+    "January 2024 only, despite source filename",
+    "Weak holdout discrimination: ROC-AUC 0.597; many false alarms",
+    "Uncalibrated raw probabilities",
+    "No live weather, aircraft tracking or future feed",
+    "Cancellation/diversion outcomes outside model scope",
+    "Dependency deprecation warnings were emitted by Matplotlib/Pyparsing during UI tests; all checks passed."
+  ],
+  "archive_smoke_test": "Fresh extraction into a separate workspace directory; predict.py loaded the packaged model and data-independent history successfully and reproduced the 0.6413729698859191 probability for UA/EWR/ORD, 2024-01-27 14:30, 719 miles.",
+  "ui_refresh": {
+    "date": "2026-12-15",
+    "design": "Full-page custom rendered 3D airport scene, midnight navy / warm ivory / champagne, raised panels and compact responsive navigation",
+    "functional_test": "StreamlitTests.test_pages_form_and_filters passed (20.189 seconds), covering all five pages, prediction submission, invalid inputs and analytics filter",
+    "browser_checks": [
+      "desktop homepage",
+      "390 x 844 mobile homepage and navigation",
+      "prediction form and actual saved-model prediction",
+      "analytics rendered charts",
+      "model performance and explainability charts"
+    ],
+    "screenshots": "results/screenshots/*.jpg updated",
+    "artwork": "assets/aviation-3d.png",
+    "artwork_provenance": "OpenAI built-in image generation; exact prompt in assets/artwork-generation.json"
+  },
+  "render_preparation": {
+    "status": "Awaiting user sign-in at https://dashboard.render.com/login-next; no service deployed yet",
+    "configuration": "render.yaml: free Python 3.12.8 web service, existing model, PORT/address override, health check",
+    "runtime_artifacts": [
+      "data/processed.parquet",
+      "models/flight_delay_model.joblib"
+    ],
+    "functional_check": "All five pages, prediction form, invalid inputs and dashboard filter passed after hosted-memory changes (21.751 seconds)",
+    "memory_change": "Dashboard reads seven fields and uses categorical airline/airport codes; no records are sampled or dropped."
+  }
+}

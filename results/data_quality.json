@@ -1,0 +1,53 @@
+{
+  "raw_rows": 582425,
+  "raw_columns": 120,
+  "missing_values": {
+    "FlightDate": 0,
+    "Marketing_Airline_Network": 0,
+    "Origin": 0,
+    "Dest": 0,
+    "Distance": 0,
+    "CRSDepTime": 0,
+    "DepDel15": 21470,
+    "DepDelay": 21470,
+    "Cancelled": 0,
+    "Diverted": 0,
+    "Flight_Number_Marketing_Airline": 0
+  },
+  "exact_duplicates": 0,
+  "cancelled_rows": 22073,
+  "diverted_rows": 1637,
+  "missing_target_rows": 21470,
+  "duplicate_flight_keys": 0,
+  "invalid_schedule_rows": 0,
+  "clean_rows": 558715,
+  "start_date": "2024-01-01",
+  "end_date": "2024-01-31",
+  "delay_rate": 0.2304717074000161,
+  "average_delay_minutes": 15.808698531451634,
+  "class_counts": {
+    "0": 429947,
+    "1": 128768
+  },
+  "distance_quantiles": {
+    "0.0": 31.0,
+    "0.25": 376.0,
+    "0.5": 659.0,
+    "0.75": 1050.0,
+    "0.99": 2603.0,
+    "1.0": 5095.0
+  },
+  "delay_quantiles": {
+    "0.0": -56.0,
+    "0.25": -6.0,
+    "0.5": -2.0,
+    "0.75": 12.0,
+    "0.99": 246.0,
+    "1.0": 3125.0
+  },
+  "splits": {
+    "train_before": "2024-01-20",
+    "validation_before": "2024-01-26",
+    "test_from": "2024-01-26"
+  }
+}

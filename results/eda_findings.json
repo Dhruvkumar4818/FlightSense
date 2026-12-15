@@ -1,0 +1,8 @@
+{
+  "highest_delay_date": "2024-01-16",
+  "highest_date_delay_rate": 0.4995410437975347,
+  "delay_iqr_upper_bound": 39.0,
+  "delay_outlier_rows": 70077,
+  "outlier_policy": "Investigated but retained: severe delays are genuine outcomes. No outcome is used as a predictor.",
+  "monthly_limitation": "Only January 2024 is present. Monthly summary is descriptive; no seasonal comparison is possible."
+}

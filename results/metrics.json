@@ -1,0 +1,89 @@
+{
+  "selected_model": "Random Forest",
+  "parameters": {
+    "n_estimators": 60,
+    "max_depth": 16,
+    "min_samples_leaf": 40
+  },
+  "threshold": 0.4999999999999999,
+  "selection_reason": "Highest validation F1 among non-baseline candidates after a small parameter and threshold search. F1 balances missed delays and false alarms under class imbalance. The final test was not used for selection.",
+  "validation": {
+    "accuracy": 0.4294645764525283,
+    "precision": 0.24550597441048957,
+    "recall": 0.814077840112202,
+    "f1": 0.37724429279389066,
+    "roc_auc": 0.5885316868959244,
+    "brier_score": 0.2827034485538897,
+    "confusion_matrix": [
+      [
+        27587,
+        57082
+      ],
+      [
+        4242,
+        18574
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.36255669502176724,
+    "precision": 0.1604638184411236,
+    "recall": 0.8494058950961728,
+    "f1": 0.26993365878082365,
+    "roc_auc": 0.5970890868898604,
+    "brier_score": 0.3064089827171803,
+    "confusion_matrix": [
+      [
+        26869,
+        67696
+      ],
+      [
+        2294,
+        12939
+      ]
+    ]
+  },
+  "test_baseline": {
+    "accuracy": 0.8612634109910927,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "brier_score": 0.1358569848860066,
+    "confusion_matrix": [
+      [
+        94565,
+        0
+      ],
+      [
+        15233,
+        0
+      ]
+    ]
+  },
+  "splits": {
+    "train": {
+      "rows": 341432,
+      "start": "2024-01-01",
+      "end": "2024-01-19",
+      "delay_rate": 0.2657015159680405
+    },
+    "validation": {
+      "rows": 107485,
+      "start": "2024-01-20",
+      "end": "2024-01-25",
+      "delay_rate": 0.21227147974135926
+    },
+    "test": {
+      "rows": 109798,
+      "start": "2024-01-26",
+      "end": "2024-01-31",
+      "delay_rate": 0.13873658900890726
+    }
+  },
+  "training_sample_rows": 120000,
+  "random_seed": 42,
+  "history_policy": "Training reference only; cumulative labels at least two calendar days before each query. Validation/test labels never update histories. Smoothing strength 20; fixed initial prior 0.20.",
+  "sklearn_version": "1.6.1",
+  "probability_note": "Raw model probabilities, not calibrated or live operational forecasts. Risk categories describe probability only; the classification uses the validation-tuned threshold."
+}
