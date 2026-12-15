@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.streamlit/secrets.toml
+data/*.parquet
+data/*.csv
+archive.zip
+*.zip
+*.log
+models/*.joblib
+!data/processed.parquet
+!models/flight_delay_model.joblib
+.DS_Store
