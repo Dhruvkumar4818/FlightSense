@@ -1,0 +1,20 @@
+{
+  "archive": "archive.zip",
+  "sha256": "682a0380a34dbc67fb0fbf4e6f2898ea1ff9d1fa856245b5ede3fe45cc631293",
+  "members": [
+    {
+      "name": "flight_data.parquet",
+      "bytes": 20448096
+    },
+    {
+      "name": "flight_data_2018_2024.csv",
+      "bytes": 288685356
+    },
+    {
+      "name": "readme.html",
+      "bytes": 14287
+    }
+  ],
+  "inspection": "Both CSV and Parquet contain 582425 rows, 120 fields, January 1-31, 2024 only. The filename does not reflect actual time coverage. Parquet is used to avoid redundant 289 MB CSV.",
+  "source": "User-provided archive; internal readme attributes records to US DOT BTS TranStats Marketing Carrier On-Time Performance (beginning January 2018). Original archive download URL and redistributor license were not supplied."
+}
