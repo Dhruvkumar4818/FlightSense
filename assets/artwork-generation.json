@@ -1,0 +1,5 @@
+{
+  "tool": "OpenAI built-in image generation",
+  "prompt": "Use case: stylized-concept. Asset type: full-screen background for a professional aviation analytics website, wide landscape 16:9. A sophisticated cinematic 3D architectural render of a sleek unbranded ivory passenger jet, seen three-quarter front from above, positioned on the RIGHT HALF of an expansive dark midnight navy airport apron. Sculptural terminal canopy and tiny champagne runway marker lights recede into atmospheric distance. A few fine curved flight-path lines integrated into the ground. Elegant muted midnight blue, slate teal, warm ivory and restrained champagne metal palette. Physically rendered brushed metal and satin aircraft, realistic perspective, soft volumetric dawn light, dimensional shadows, premium architectural visualization, understated and crisp. Left 50 percent is quiet nearly uniform deep navy negative space for website heading overlay. Jet entirely readable, no motion blur. No text, numbers, logos, watermark, UI, neon, glowing networks or holograms. This is decorative aviation artwork, not a dashboard screenshot.",
+  "asset": "assets/aviation-3d.png"
+}
