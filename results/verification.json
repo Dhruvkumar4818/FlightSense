@@ -23,7 +23,7 @@
     "model performance charts",
     "390px mobile navigation and layout"
   ],
-  "github": "Not uploaded: connector lacks new-repository creation; browser requires sign-in; gh not installed. README contains commands.",
+  "github": "https://github.com/Dhruvkumar4818/FlightSense",
   "known_limits": [
     "January 2024 only, despite source filename",
     "Weak holdout discrimination: ROC-AUC 0.597; many false alarms",
@@ -49,7 +49,7 @@
     "artwork_provenance": "OpenAI built-in image generation; exact prompt in assets/artwork-generation.json"
   },
   "render_preparation": {
-    "status": "Awaiting user sign-in at https://dashboard.render.com/login-next; no service deployed yet",
+    "status": "Deployed and verified on 2026-12-16",
     "configuration": "render.yaml: free Python 3.12.8 web service, existing model, PORT/address override, health check",
     "runtime_artifacts": [
       "data/processed.parquet",
@@ -57,5 +57,54 @@
     ],
     "functional_check": "All five pages, prediction form, invalid inputs and dashboard filter passed after hosted-memory changes (21.751 seconds)",
     "memory_change": "Dashboard reads seven fields and uses categorical airline/airport codes; no records are sampled or dropped."
+  },
+  "render_deployment": {
+    "verified_on": "2026-12-16",
+    "status": "live",
+    "url": "https://flightsense-dhruv.onrender.com/",
+    "repository": "https://github.com/Dhruvkumar4818/FlightSense",
+    "service_id": "srv-dch03p40916s739g6vr0",
+    "plan": "Free",
+    "region": "Singapore",
+    "deployed_commit": "2e8ea7c09f26820109ecd8c838aa899dd48bfb7f",
+    "documentation_commit": "3183b98521c6320330a1c9f02d35c51e6237091f",
+    "http_checks": {
+      "/": 200,
+      "/_stcore/health": {
+        "status": 200,
+        "body": "ok"
+      }
+    },
+    "browser_verified_pages": [
+      "Home",
+      "Predict Flight",
+      "Flight Analytics",
+      "Model Performance",
+      "About"
+    ],
+    "prediction_check": {
+      "airline": "UA",
+      "origin": "EWR",
+      "destination": "ORD",
+      "date": "2024-01-27",
+      "departure_time": "14:30",
+      "distance_miles": 719,
+      "displayed_delay_probability": "64.1%",
+      "displayed_status": "Delay likely",
+      "displayed_risk": "HIGH DELAY RISK"
+    },
+    "performance_page_verified": {
+      "roc_auc": 0.597,
+      "f1": 0.27,
+      "charts": [
+        "confusion matrix",
+        "ROC curve",
+        "permutation importance"
+      ]
+    },
+    "notes": [
+      "Free instances can sleep after inactivity; allow time for the first request and model imports.",
+      "January 2024 educational model; raw probabilities are uncalibrated."
+    ]
   }
 }
