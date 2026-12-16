@@ -200,6 +200,8 @@ int1234project/
 ├── eda.py
 ├── train_model.py
 ├── predict.py
+├── render.yaml
+├── RENDER_DEPLOYMENT.md
 ├── requirements.txt
 ├── requirements-lock.txt
 ├── README.md
@@ -243,27 +245,36 @@ The packaged predictions are actual outputs for the first 200 final-test flights
 
 ## Git and GitHub
 
-The local folder is initialized as a Git repository. The ZIP omits machine-specific `.git` metadata; initialize it after extraction using the command below. The GitHub connector could identify an account, but exposes no new-repository creation operation; the browser's repository-creation page requires sign-in. GitHub CLI is not installed. Consequently **no remote repository was created or uploaded**, and no credentials were requested or saved.
+Repository: **https://github.com/Dhruvkumar4818/FlightSense**
 
-Create an empty repository named `FlightSense` at https://github.com/new (do not initialize a second README), then run the following in the VS Code terminal. Replace the identity/username placeholders with your own:
+The project is published under the user's Dhruv GitHub account. Clone the repository to retain its Git history:
 
 ```powershell
-git init -b main
-git config user.name "YOUR NAME"
-git config user.email "YOUR GITHUB EMAIL"
-git add .
-git status
-git commit -m "Build FlightSense flight delay prediction project"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/FlightSense.git
-git push -u origin main
+git clone https://github.com/Dhruvkumar4818/FlightSense.git
+cd FlightSense
 ```
 
-If `origin` already exists, inspect it with `git remote -v` before changing it. Git Credential Manager will handle your normal GitHub sign-in during the push. Never put tokens in code or commit them. The `.gitignore` excludes raw datasets, environments, archives and secrets. The processed dashboard data and saved model are explicitly included for Render deployment. The README and data/model notes give exact regeneration instructions for a source-only clone. Small actual result files and screenshots are retained for reviewers.
+Use the VS Code setup instructions above to create a virtual environment and install requirements. The repository includes the saved model and cleaned dashboard data, so the app can open without retraining. The supplied ZIP also includes the original Parquet extract for reproducing preprocessing and training.
 
-The included raw data is for local use of the supplied materials. Review original data redistribution terms before opting to publish it. The commercial syllabus PDF is not bundled. The original aircraft photo is retained under CC BY-SA 3.0, credited to Downtowngal with its source and license in `assets/ATTRIBUTION.md`. The active background is custom OpenAI-generated 3D aviation artwork; see `assets/ARTWORK.md` and the exact prompt in `assets/artwork-generation.json`.
+For later source changes:
 
+```powershell
+git status
+git add .
+git commit -m "Update FlightSense"
+git push origin main
+```
+
+The ZIP omits machine-specific Git metadata. For contributing, clone the repository and copy your edits into that checkout. The `.gitignore` excludes raw data, environments, archives, bytecode and secrets; the processed data and saved model are explicitly included for deployment.
+
+The commercial syllabus PDF is not redistributed. The original aircraft photo remains under CC BY-SA 3.0, with its source and attribution in `assets/ATTRIBUTION.md`. The active background is custom OpenAI-generated 3D aviation artwork; see `assets/ARTWORK.md` and `assets/artwork-generation.json`.
 
 ## Render deployment
 
-See `RENDER_DEPLOYMENT.md` and the included `render.yaml` for the free Python web-service settings. The hosted start command overrides the local address and uses Render's assigned port. The existing model and processed dashboard data are included; training is not performed during deployment. Authentication and the remote deployment remain pending until the Render dashboard is accessible.
+**Live app: https://flightsense-dhruv.onrender.com/**
+
+Deployed on Render's Free Python web-service plan in Singapore. Render reported a successful deployment on December 16, 2026. Both the homepage and `/_stcore/health` returned HTTP 200. A browser prediction for UA / EWR / ORD, January 27, 2024, 14:30, 719 miles displayed the expected **64.1%** raw delay probability.
+
+See `RENDER_DEPLOYMENT.md` and `render.yaml` for hosting settings. The start command uses Render's assigned port and overrides the local-only address. The hosted app loads the existing model; it does not train during deployment. Free instances can sleep during inactivity, so waking the service and the first model load can take time.
+
+After pushing updates, use **Manual Deploy → Deploy latest commit** in the Render service dashboard. The public deployment retains the same January-only data and educational model limitations described above.

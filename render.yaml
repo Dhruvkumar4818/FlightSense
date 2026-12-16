@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: flightsense
+    name: flightsense-dhruv
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt

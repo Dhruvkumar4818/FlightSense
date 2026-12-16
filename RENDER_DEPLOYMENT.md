@@ -1,5 +1,9 @@
 # Deploy FlightSense on Render
 
+Live app: **https://flightsense-dhruv.onrender.com/**
+
+Repository: **https://github.com/Dhruvkumar4818/FlightSense**
+
 The repository includes `render.yaml` for a Python web service on Render's Free plan. The app serves its existing saved model; deployment does not run training or regenerate evaluation results.
 
 ## Required repository content
@@ -10,6 +14,8 @@ Commit the source, assets, `results/`, `data/processed.parquet` and `models/flig
 
 | Setting | Value |
 |---|---|
+| Service name | flightsense-dhruv |
+| Region | Singapore |
 | Type | Web Service |
 | Runtime | Python |
 | Branch | main |
@@ -38,4 +44,6 @@ Free services can sleep during inactivity, so the first request may take time to
 
 ## Current deployment status
 
-Deployment settings and local checks are prepared. The browser reached Render's sign-in page. Authentication and remote deployment are pending; no public URL has been created or verified yet.
+Render reported a successful deployment on **December 16, 2026**. The homepage and `/_stcore/health` returned HTTP 200. The live prediction form displayed **64.1%** for the documented test flight, matching the saved model's rounded output. The model, processed data and source code were checked against the tested local files before launch.
+
+The service was created from the public Git repository. For subsequent source changes, push to `main`, then use **Manual Deploy → Deploy latest commit** in the Render service dashboard. Runtime data and the model are read-only artifacts; no training is run in the service.
