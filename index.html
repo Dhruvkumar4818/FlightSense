@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>FlightSense | Flight Delay Prediction</title>
+  <meta name="description" content="FlightSense flight delay prediction: the Streamlit app running in the browser (stlite)." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.88.0/build/stlite.css" />
+  <style>
+    html, body, #root { height: 100%; }
+    html, body { margin: 0; background: #091a28; color: #f4f0e7; font-family: Inter, Arial, Helvetica, sans-serif; }
+    #loading { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; z-index: 10;
+               background: radial-gradient(900px 600px at 15% 0%, #1a3547 0%, transparent 60%), #091a28; }
+    #loading h1 { font-size: 1.6rem; margin: 0 0 .4rem; }
+    #loading p { color: #b6c4cf; margin: .2rem 0; }
+    .spin { width: 38px; height: 38px; margin: 18px auto 0; border-radius: 50%;
+            border: 3px solid rgba(255,255,255,.15); border-top-color: #d2ba90; animation: s 1s linear infinite; }
+    @keyframes s { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="loading" aria-live="polite">
+    <div>
+      <h1>FlightSense</h1>
+      <p>Starting Python in your browser (Pyodide + Streamlit via stlite)…</p>
+      <p>The first visit downloads the runtime and the model, and can take 30–90 seconds.</p>
+      <div class="spin"></div>
+      <p style="margin-top:18px"><a style="color:#d2ba90" href="https://github.com/Dhruvkumar4818/FlightSense">Source on GitHub</a></p>
+    </div>
+  </div>
+  <div id="root"></div>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.88.0/build/stlite.js";
+
+    // Same app as Streamlit Cloud and Render: app.py with the committed model, data and results.
+    //
+    // Versions: the saved model was trained with scikit-learn 1.6.1 (requirements.txt). Pyodide 0.27.7
+    // ships exactly scikit-learn 1.6.1, pandas 2.2.3 and numpy 2.0.2; newer Pyodide releases cannot
+    // unpickle models/flight_delay_model.joblib. stlite 0.88.0 is the newest stlite that runs on that
+    // Pyodide (Python 3.12). It bundles Streamlit 1.48, whose st.dataframe does not yet accept
+    // width='stretch', so this browser-only entry point translates that one argument and then runs app.py
+    // unchanged.
+    const paths = [
+      "app.py", "predict.py", "preprocessing.py",
+      "assets/style.css", "assets/aviation-3d.png", "assets/background.jpg",
+      "data/processed.parquet", "models/flight_delay_model.joblib",
+      "results/metrics.json", "results/data_quality.json", "results/eda_findings.json",
+      "results/deployment.json", "results/verification.json",
+      "results/airline_summary.csv", "results/destination_summary.csv", "results/feature_importance.csv",
+      "results/flight_date_summary.csv", "results/hour_summary.csv", "results/month_summary.csv",
+      "results/origin_summary.csv", "results/roc_curve.csv", "results/sample_predictions.csv",
+      "results/validation_comparison.csv",
+    ];
+    const files = {};
+    for (const p of paths) files[p] = { url: "./" + p };
+    files["stlite_entry.py"] = `
+import runpy
+import streamlit as st
+
+_dataframe = st.dataframe
+
+def _dataframe_compat(*args, width=None, **kwargs):
+    if width == "stretch":
+        kwargs["use_container_width"] = True
+    elif width is not None:
+        kwargs["width"] = width
+    return _dataframe(*args, **kwargs)
+
+st.dataframe = _dataframe_compat
+runpy.run_path("app.py", run_name="__main__")
+`;
+
+    mount(
+      {
+        requirements: ["pandas", "numpy", "scikit-learn", "joblib", "plotly", "pyarrow"],
+        entrypoint: "stlite_entry.py",
+        pyodideUrl: "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.mjs",
+        files,
+        streamlitConfig: {
+          "theme.base": "dark",
+          "theme.primaryColor": "#d2ba90",
+          "theme.backgroundColor": "#091a28",
+          "theme.secondaryBackgroundColor": "#1a3547",
+          "theme.textColor": "#f4f0e7",
+          "client.toolbarMode": "viewer",
+        },
+      },
+      document.getElementById("root"),
+    );
+
+    // Remove the loading screen once Streamlit has rendered the app (or an error).
+    const obs = new MutationObserver(() => {
+      if (document.querySelector('[data-testid="stMain"] [data-testid="stMarkdown"], [data-testid="stException"]')) {
+        document.getElementById("loading")?.remove();
+        obs.disconnect();
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  </script>
+</body>
+</html>
